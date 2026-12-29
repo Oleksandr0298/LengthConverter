@@ -1,5 +1,8 @@
 #include <iostream>
 #include <string>
+#include <sstream>
+#include <iomanip>
+#include <algorithm>
 #include <windows.h>
 using namespace std;
 
@@ -20,6 +23,15 @@ double convert(double value, string from, string to)
     return value * factor(from) / factor(to);
 }
 
+string toText(double value)
+{
+    ostringstream out;
+    out << fixed << setprecision(2) << value;
+    string text = out.str();
+    replace(text.begin(), text.end(), '.', ',');
+    return text;
+}
+
 int main()
 {
     SetConsoleCP(1251);
@@ -29,5 +41,5 @@ int main()
     string from, to;
     cout << "¬вед≥ть число та дв≥ одиниц≥: ";
     cin >> value >> from >> to;
-    cout << convert(value, from, to) << " " << to << endl;
+    cout << toText(convert(value, from, to)) << " " << to << endl;
 }
