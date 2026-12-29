@@ -38,8 +38,22 @@ int main()
     SetConsoleOutputCP(1251);
 
     double value;
-    string from, to;
+    string from, to, line;
     cout << "¬вед≥ть число та дв≥ одиниц≥: ";
-    cin >> value >> from >> to;
+    getline(cin, line);
+
+    if (line.empty())
+    {
+        cout << "¬и н≥чого не ввели" << endl;
+        return 1;
+    }
+
+    istringstream in(line);
+    if (!(in >> value >> from >> to))
+    {
+        cout << "¬вед≥ть число та дв≥ одиниц≥, наприклад: 12 дюйм см" << endl;
+        return 1;
+    }
+
     cout << toText(convert(value, from, to)) << " " << to << endl;
 }
