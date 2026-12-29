@@ -9,6 +9,9 @@ double factor(string unit)
     if (unit == "ñì") return 0.01;
     if (unit == "ì") return 1;
     if (unit == "êì") return 1000;
+    if (unit == "äşéì") return 0.0254;
+    if (unit == "ôóò") return 0.3048;
+    if (unit == "ìèëÿ") return 1609.344;
     return 0;
 }
 
