@@ -55,5 +55,11 @@ int main()
         return 1;
     }
 
+    if (factor(from) == 0 || factor(to) == 0)
+    {
+        cout << "Невідома одиниця. Доступні: мм, см, м, км, дюйм, фут, миля" << endl;
+        return 1;
+    }
+
     cout << toText(convert(value, from, to)) << " " << to << endl;
 }
