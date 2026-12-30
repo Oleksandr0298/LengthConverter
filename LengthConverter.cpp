@@ -15,6 +15,8 @@ double factor(string unit)
     if (unit == "дюйм") return 0.0254;
     if (unit == "фут") return 0.3048;
     if (unit == "миля") return 1609.344;
+    if (unit == "ярд") return 0.9144;
+    if (unit == "мормиля") return 1852;
     return 0;
 }
 
@@ -30,7 +32,7 @@ string toText(double value)
 string convert(double value, string from, string to)
 {
     if (factor(from) == 0 || factor(to) == 0)
-        return "Невідома одиниця. Доступні: мм, см, м, км, дюйм, фут, миля";
+        return "Невідома одиниця. Доступні: мм, см, м, км, дюйм, фут, миля, ярд, мормиля";
     return toText(value * factor(from) / factor(to)) + " " + to;
 }
 
