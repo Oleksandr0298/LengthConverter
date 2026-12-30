@@ -31,6 +31,8 @@ string convert(double value, string from, string to)
 {
     if (factor(from) == 0 || factor(to) == 0)
         return "Невідома одиниця. Доступні: мм, см, м, км, дюйм, фут, миля";
+    if (value < 0)
+        return "Довжина не може бути від'ємною";
     return toText(value * factor(from) / factor(to)) + " " + to;
 }
 
