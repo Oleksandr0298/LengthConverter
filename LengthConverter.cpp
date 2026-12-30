@@ -18,11 +18,6 @@ double factor(string unit)
     return 0;
 }
 
-double convert(double value, string from, string to)
-{
-    return value * factor(from) / factor(to);
-}
-
 string toText(double value)
 {
     ostringstream out;
@@ -30,6 +25,13 @@ string toText(double value)
     string text = out.str();
     replace(text.begin(), text.end(), '.', ',');
     return text;
+}
+
+string convert(double value, string from, string to)
+{
+    if (factor(from) == 0 || factor(to) == 0)
+        return "Невідома одиниця. Доступні: мм, см, м, км, дюйм, фут, миля";
+    return toText(value * factor(from) / factor(to)) + " " + to;
 }
 
 int main()
@@ -55,11 +57,5 @@ int main()
         return 1;
     }
 
-    if (factor(from) == 0 || factor(to) == 0)
-    {
-        cout << "Невідома одиниця. Доступні: мм, см, м, км, дюйм, фут, миля" << endl;
-        return 1;
-    }
-
-    cout << toText(convert(value, from, to)) << " " << to << endl;
+    cout << convert(value, from, to) << endl;
 }
